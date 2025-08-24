@@ -1,0 +1,7 @@
+query ConnectionStatus {
+  connectionStatus
+}
+
+query ConnectInstance {
+  connectInstance
+}

@@ -13,14 +13,8 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   onModuleInit() {
     this.knexInstance = knex({
       client: 'pg',
-      connection: {
-        host: this.configService.get('SUPABASE_HOST'),
-        port: this.configService.get('SUPABASE_PORT'),
-        user: this.configService.get('SUPABASE_USER'),
-        password: this.configService.get('SUPABASE_PASSWORD'),
-        database: this.configService.get('SUPABASE_DATABASE'),
-        ssl: { rejectUnauthorized: false },
-      },
+      connection:
+        'postgresql://postgres.veblpswopcmvguxonxxw:Mamaopapaia1@@aws-0-sa-east-1.pooler.supabase.com:5432/postgres',
       pool: {
         min: 2,
         max: 10,

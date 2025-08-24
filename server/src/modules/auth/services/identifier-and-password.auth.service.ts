@@ -15,16 +15,21 @@ export class IdentifierAndPasswordAuthService {
     private readonly configService: ConfigService,
   ) {}
 
-  public async auth(username: string, password: string, res: Response): Promise<User> {
+  public async auth(
+    username: string,
+    password: string,
+    res: Response,
+  ): Promise<User> {
     const user = await this.usersService.authUser({
       username,
     });
+    console.log('🚀 ~ IdentifierAndPasswordAuthService ~ auth ~ user:', user);
 
     if (!user) {
       throwGraphqlError('Invalid credentials', 'auth/invalid-credentials');
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await bcrypt.compare(password, user.hash_password);
 
     if (!isPasswordValid) {
       throwGraphqlError('Invalid credentials', 'auth/invalid-credentials');
@@ -32,15 +37,18 @@ export class IdentifierAndPasswordAuthService {
 
     const token = this.jwtService.sign({
       sub: user.id,
-      accountId: user.account_id,
       username: user.username,
-      email: user.email,
       name: user.name,
+      niche: user.niche,
+      instance_token: user.instance_token,
+      agent_webhook: user.agent_webhook,
+      status: user.status,
     });
 
     res.cookie('auth_token', token, {
       httpOnly: true,
-      secure: this.configService.get('NODE_ENV') === 'production',
+      // secure: this.configService.get('NODE_ENV') === 'production',
+      secure: false,
       maxAge: 86400000,
     });
 

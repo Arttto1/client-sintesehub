@@ -19,6 +19,8 @@ type Mutation {
 }
 
 type Query {
+  connectInstance: String!
+  connectionStatus: Boolean!
   getPresignedUrl(input: GetPresignedUrlInput!): String!
   isAuthenticated: Boolean!
   me: User!
@@ -32,13 +34,14 @@ input SignInInput {
 }
 
 type User {
-  accountId: ID!
+  agentWebhook: String!
   createdAt: DateTime!
-  email: String!
-  emailVerifiedAt: DateTime!
   id: ID!
-  lastLogin: DateTime!
+  instanceToken: String!
   name: String!
+  niche: String!
+  status: String!
   updatedAt: DateTime!
   username: String!
+  whatsappConnected: Boolean!
 }
